@@ -34,7 +34,44 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      appearance={{
+        variables: {
+          colorPrimary: "hsl(221.2 83.2% 53.3%)",
+          colorBackground: "hsl(var(--background))",
+          colorInputBackground: "hsl(var(--background))",
+          colorInputText: "hsl(var(--foreground))",
+        },
+        elements: {
+          formButtonPrimary: {
+            backgroundColor: "hsl(221.2 83.2% 53.3%)",
+            "&:hover": {
+              backgroundColor: "hsl(221.2 83.2% 53.3%)",
+              opacity: 0.9,
+            },
+          },
+          card: {
+            backgroundColor: "hsl(var(--card))",
+            boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+          },
+          headerTitle: {
+            color: "hsl(var(--foreground))",
+          },
+          headerSubtitle: {
+            color: "hsl(var(--muted-foreground))",
+          },
+          socialButtonsBlockButtonText: {
+            color: "hsl(var(--foreground))",
+          },
+          socialButtonsBlockButton: {
+            borderColor: "hsl(var(--border))",
+            "&:hover": {
+              backgroundColor: "hsl(var(--accent))",
+            },
+          },
+        },
+      }}
+    >
       <html lang="en" suppressHydrationWarning>
         <body
           className={`${geistSans.className} ${geistMono.className} ${parkinsans.className} antialiased`}

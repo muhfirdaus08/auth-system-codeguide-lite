@@ -1,6 +1,13 @@
 "use client";
 
-import { SignInButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import {
+  SignInButton,
+  SignUpButton,
+  SignedIn,
+  SignedOut,
+  UserButton,
+  useUser
+} from "@clerk/nextjs";
 import Chat from "@/components/chat";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,57 +16,130 @@ import {
   Database,
   Shield,
   ExternalLink,
+  User,
+  Settings,
+  ArrowRight,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
+  const { isSignedIn, user } = useUser();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+      {/* Header Navigation */}
+      <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between">
+            {/* Logo */}
+            <div className="flex items-center gap-3">
+              <Image
+                src="/codeguide-logo.png"
+                alt="CodeGuide Logo"
+                width={40}
+                height={40}
+                className="rounded-lg"
+              />
+              <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 bg-clip-text text-transparent">
+                CodeGuide Starter
+              </h1>
+            </div>
+
+            {/* Navigation */}
+            <nav className="flex items-center gap-4">
+              <ThemeToggle />
+
+              <SignedOut>
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <SignInButton mode="modal">
+                    <Button variant="ghost" size="sm">
+                      Sign In
+                    </Button>
+                  </SignInButton>
+                  <SignUpButton mode="modal">
+                    <Button size="sm" className="text-xs sm:text-sm">
+                      Get Started
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </SignUpButton>
+                </div>
+              </SignedOut>
+
+              <SignedIn>
+                <div className="flex items-center gap-3">
+                  <Link href="/user-profile">
+                    <Button variant="ghost" size="sm">
+                      <User className="w-4 h-4 mr-2" />
+                      Profile
+                    </Button>
+                  </Link>
+                  <UserButton
+                    appearance={{
+                      elements: {
+                        avatarBox: {
+                          width: 36,
+                          height: 36,
+                        },
+                      },
+                    }}
+                  />
+                </div>
+              </SignedIn>
+            </nav>
+          </div>
+        </div>
+      </header>
+
       {/* Hero Section */}
       <div className="text-center py-12 sm:py-16 relative px-4">
-        <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <ThemeToggle />
-            <SignedOut>
-              <SignInButton>
-                <Button size="sm" className="text-xs sm:text-sm">
+        <SignedIn>
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground mb-2">
+              Welcome back, {user?.firstName || 'User'}! 👋
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Ready to build with your AI coding agent?
+            </p>
+          </div>
+        </SignedIn>
+
+        <SignedOut>
+          <div className="mb-8">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 bg-clip-text text-transparent mb-4">
+              CodeGuide Starter
+            </h1>
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
+              Build faster with your AI coding agent
+            </p>
+            <div className="mt-6 flex justify-center gap-4">
+              <SignUpButton mode="modal">
+                <Button size="lg" className="text-sm sm:text-base">
+                  Get Started Free
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </SignUpButton>
+              <SignInButton mode="modal">
+                <Button variant="outline" size="lg" className="text-sm sm:text-base">
                   Sign In
                 </Button>
               </SignInButton>
-            </SignedOut>
-            <SignedIn>
-              <UserButton />
-            </SignedIn>
+            </div>
           </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-4">
-          <Image
-            src="/codeguide-logo.png"
-            alt="CodeGuide Logo"
-            width={50}
-            height={50}
-            className="rounded-xl sm:w-[60px] sm:h-[60px]"
-          />
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 bg-clip-text text-transparent">
-            CodeGuide Starter
-          </h1>
-        </div>
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
-          Build faster with your AI coding agent
-        </p>
+        </SignedOut>
       </div>
 
       <main className="container mx-auto px-4 sm:px-6 pb-12 sm:pb-8 max-w-5xl">
-        <div className="text-center mb-8">
-          <div className="text-4xl sm:text-5xl mb-2">⚠️</div>
-          <div className="font-bold text-lg sm:text-xl mb-1">Setup Required</div>
-          <div className="text-sm sm:text-base text-muted-foreground">
-            Add environment variables to get started
+        <SignedOut>
+          <div className="text-center mb-8">
+            <div className="text-4xl sm:text-5xl mb-2">⚠️</div>
+            <div className="font-bold text-lg sm:text-xl mb-1">Setup Required</div>
+            <div className="text-sm sm:text-base text-muted-foreground">
+              Add environment variables to get started
+            </div>
           </div>
-        </div>
+        </SignedOut>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-6">
           {/* Clerk */}
